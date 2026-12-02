@@ -2,14 +2,14 @@
 name = "reportus"
 version = "0.1.0"
 dependencies = [
-  "streamlit==1.67.0",
+  "streamlit==1.68.0",
 ]
 
 [dependency-groups]
 dev = [
-  "pyrefly==1.5.0",
   "pytest==9.2.0",
   "ruff==0.17.6",
+  "ty==1.0.0",
   "watchdog==7.1.1",
 ]
 
@@ -19,10 +19,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src"]
-
-[tool.pyrefly]
-preset = "strict"
-search_path = ["."]
 
 [tool.ruff]
 lint.ignore = ["E501", "E741"]
