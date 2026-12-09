@@ -72,14 +72,22 @@ def dates(
     return asmt, birth, age
 
 
-def table(table: Table[Any], hide_cols: list[str] | None = None):
+def table(
+    table: Table[Any],
+    hide_cols: list[str] | None = None,
+    level: Literal["arrow", "none", "zero"] = "arrow",
+):
     if hide_cols is None:
         hide_cols = []
 
     dicts = table.to_dicts()
 
     def map_level(l: str) -> str:
-        return {"0": "↑", "1": "→"}.get(l, "↓")
+        if level == "arrow":
+            return {"0": "↑", "1": "→"}.get(l, "↓")
+        elif level == "none":
+            return {}.get(l, "●")
+        return {"0": "↑", "1": "Ø"}.get(l, "↓")
 
     st.dataframe(
         dicts,

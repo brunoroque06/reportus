@@ -33,5 +33,6 @@ def page(rep: typing.Literal["dtvp3", "dtvpa"]) -> None:
         with vert():
             sub, comp, report = process(age, raw, asmt_date)
             ui.text(report)
-            ui.table(sub, hide_cols=["id"])
-            ui.table(comp)
+            lvl = "zero"
+            ui.table(sub, hide_cols=["id"], level=lvl)
+            ui.table(comp, level=lvl)

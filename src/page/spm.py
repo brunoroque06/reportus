@@ -58,4 +58,4 @@ def page():
         with vert():
             res, rep = spm.process(asmt, form, ver, filer, name, raw)
             ui.text(rep)
-            ui.table(res)
+            ui.table(res, level="none")
