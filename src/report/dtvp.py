@@ -168,8 +168,8 @@ class SubRow:
     label: str
     raw: int
     age_eq: str
-    scaled: int
     percentile: int
+    scaled: int
     descriptive: str
     level: int
 
@@ -178,9 +178,9 @@ class SubRow:
 class CompRow:
     id: str
     sum_scaled: int
-    index: int
     percentile: int
     descriptive: str
+    index: int
     level: int
 
 

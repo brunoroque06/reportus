@@ -93,9 +93,9 @@ class Sub:
 class Comp:
     id: str
     sum_standard: int
-    index: int
     percentile: int
     description: str
+    index: int
     level: int
 
 
