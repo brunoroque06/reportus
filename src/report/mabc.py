@@ -144,14 +144,14 @@ def _process_agg(
     return agg
 
 
-def level(std: int) -> typing.Literal[0, 1, 2, 3]:
+def level(std: int, detail: bool = False) -> typing.Literal[0, 1, 2, 3]:
     if std > 7:
         return 0
     if std == 7:
-        return 1
+        return 1 if detail else 0
     if std == 6:
-        return 2
-    return 3
+        return 2 if detail else 1
+    return 3 if detail else 2
 
 
 @dataclasses.dataclass(frozen=True)
@@ -217,7 +217,7 @@ def report(
         group = "11-16"
 
     def level_str(std: int) -> str:
-        lvl = level(std)
+        lvl = level(std, True)
         if lvl == 0:
             return "unauffällig"
         if lvl == 1:
