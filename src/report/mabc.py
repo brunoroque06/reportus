@@ -10,6 +10,13 @@ from src.operator import ge, gt, le
 
 Hand = Literal["Left", "Right"]
 
+COMPS = {
+    "hg": "Handgeschicklichkeit",
+    "bf": "Ballfertigkeit",
+    "bl": "Balance",
+    "gw": "Gesamttestwert",
+}
+
 
 @dataclasses.dataclass(frozen=True)
 class IRow:
@@ -80,11 +87,9 @@ def validate():
 
 def get_comps(age: time.Delta) -> dict[str, list[str]]:
     return {
-        "Handgeschicklichkeit": ["hg11", "hg12", "hg2", "hg3"],
-        "Ballfertigkeiten": (
-            ["bf1", "bf2"] if age.years < 11 else ["bf11", "bf12", "bf2"]
-        ),
-        "Balance": (
+        COMPS["hg"]: ["hg11", "hg12", "hg2", "hg3"],
+        COMPS["bf"]: (["bf1", "bf2"] if age.years < 11 else ["bf11", "bf12", "bf2"]),
+        COMPS["bl"]: (
             ["bl11", "bl12", "bl2", "bl3"]
             if age.years < 7
             else (
@@ -135,11 +140,11 @@ def _process_agg(
             v[1] if len(k) == 3 and k.startswith(cmp) else 0 for k, v in comp.items()
         )
         row = _get_t_row(map_t, cmp, score)
-        agg[cmp] = [score, row.standard, row.percentile]
+        agg[COMPS[cmp]] = [score, row.standard, row.percentile]
 
     score = sum(int(v[0]) for v in agg.values())
     row = _get_t_row(map_t, "gw", score)
-    agg["total"] = [score, row.standard, row.percentile]
+    agg[COMPS["gw"]] = [score, row.standard, row.percentile]
 
     return agg
 
@@ -226,13 +231,9 @@ def report(
             return "kritisch"
         return "therapiebedürftig"
 
-    def perc(i: str) -> float:
-        return agg.filter(id=i).item().percentile
-
-    def std(i: str) -> int:
-        return agg.filter(id=i).item().standard
-
-    tot = agg.filter(id="total").item()
+    def line(i: str) -> str:
+        row = agg.filter(id=COMPS[i]).item()
+        return f"{COMPS[i]}: PR {row.percentile} - {level_str(row.standard)}"
 
     rep = string.StrBuilder()
 
@@ -241,11 +242,11 @@ def report(
     )
     rep.add(f"Protokollbogen Altersgruppe: {group} Jahre")
     rep.add()
-    rep.add(f"Handgeschicklichkeit: PR {perc('hg')} - {level_str(std('hg'))}")
+    rep.add(line("hg"))
     rep.add(f"Händigkeit: {'Rechts' if hand == 'Right' else 'Links'}")
-    rep.add(f"Ballfertigkeit: PR {perc('bf')} - {level_str(std('bf'))}")
-    rep.add(f"Balance: PR {perc('bl')} - {level_str(std('bl'))}")
+    rep.add(line("bf"))
+    rep.add(line("bl"))
     rep.add()
-    rep.add(f"Gesamttestwert: PR {tot.percentile} - {level_str(tot.standard)}")
+    rep.add(line("gw"))
 
     return rep.build()
