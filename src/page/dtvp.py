@@ -1,7 +1,12 @@
+import datetime
 import typing
 
 from src import ui
+from src.page import template
 from src.report import dtvp, dtvpa
+from src.time import Delta
+
+Inputs = tuple[datetime.date, Delta, dict[str, int]]
 
 
 def page(rep: typing.Literal["dtvp3", "dtvpa"]) -> None:
@@ -18,21 +23,21 @@ def page(rep: typing.Literal["dtvp3", "dtvpa"]) -> None:
         get_tests = dtvpa.get_tests
         process = dtvpa.process
 
-    hori, vert = ui.structure(title)
+    def inputs() -> Inputs:
+        asmt_date, _, age = ui.dates(min_age, max_age, key=rep)
 
-    with hori():
-        with vert():
-            asmt_date, _, age = ui.dates(min_age, max_age, key=rep)
+        raw: dict[str, int] = {}
+        for k, v in get_tests().items():
+            raw[k] = ui.number_input(v, step=1)
 
-            raw: dict[str, int] = {}
-            tests = get_tests()
+        return asmt_date, age, raw
 
-            for k, v in tests.items():
-                raw[k] = ui.number_input(v, step=1)
+    def results(data: Inputs) -> str:
+        asmt_date, age, raw = data
+        sub, comp, report = process(age, raw, asmt_date)
+        lvl = "zero"
+        ui.table(sub, hide_cols=["id"], level=lvl)
+        ui.table(comp, level=lvl)
+        return report
 
-        with vert():
-            sub, comp, report = process(age, raw, asmt_date)
-            ui.text(report)
-            lvl = "zero"
-            ui.table(sub, hide_cols=["id"], level=lvl)
-            ui.table(comp, level=lvl)
+    template.page(title, rep, inputs, results)

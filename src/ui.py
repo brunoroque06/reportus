@@ -35,31 +35,24 @@ def vert():
     )
 
 
-def structure(title: str):
-    st.subheader(title)
-    return hori, vert
-
-
 Color = Literal["blue", "green", "red"]
 
 
 def dates(
     min_years: int,
     max_years: int,
+    key: str,
     disp: Callable[[Delta], Color] = lambda _: "blue",
-    key: str | None = None,
 ) -> tuple[datetime.date, datetime.date, Delta]:
     date = today()
     with hori():
-        asmt = date_input(
-            "Assessment", date, key=f"{key}_asmt" if key else None, max_value=date
-        )
+        asmt = date_input("Assessment", date, key=f"{key}_asmt", max_value=date)
         birth = date_input(
             "Birthday",
             minus_delta(
                 asmt, Delta(years=min_years + int((max_years - min_years) / 2))
             ),
-            key=f"{key}_birth" if key else None,
+            key=f"{key}_birth",
             max_value=minus_delta(asmt, Delta(min_years)),
             min_value=minus_delta(asmt, Delta(years=max_years - 1, days=364)),
         )
@@ -70,6 +63,17 @@ def dates(
     st.badge(age_disp, color=color, icon=":material/cake:")
 
     return asmt, birth, age
+
+
+def sessions(key: str) -> int:
+    return number_input(
+        "Sessions",
+        min_value=1,
+        max_value=16,
+        value=1,
+        step=1,
+        key=f"{key}_sessions",
+    )
 
 
 def table(
