@@ -1,5 +1,6 @@
 import dataclasses
 import datetime
+import enum
 import itertools
 import math
 import typing
@@ -149,14 +150,30 @@ def _process_agg(
     return agg
 
 
-def level(std: int, detail: bool = False) -> typing.Literal[0, 1, 2, 3]:
+class Band(enum.StrEnum):
+    NORMAL = "unauffällig"
+    LOW_NORMAL = "unauffällig im untersten Normbereich"
+    CRITICAL = "kritisch"
+    THERAPY = "therapiebedürftig"
+
+
+def band(std: int) -> Band:
     if std > 7:
-        return 0
+        return Band.NORMAL
     if std == 7:
-        return 1 if detail else 0
+        return Band.LOW_NORMAL
     if std == 6:
-        return 2 if detail else 1
-    return 3 if detail else 2
+        return Band.CRITICAL
+    return Band.THERAPY
+
+
+def level(std: int) -> typing.Literal[0, 1, 2]:
+    return {
+        Band.NORMAL: 0,
+        Band.LOW_NORMAL: 0,
+        Band.CRITICAL: 1,
+        Band.THERAPY: 2,
+    }[band(std)]
 
 
 @dataclasses.dataclass(frozen=True)
@@ -207,7 +224,7 @@ def process(
     return (
         table.Table(comp_rows),
         table.Table(agg_rows),
-        report(asmt, age, hand, table.Table(agg_rows)),
+        report(asmt, age, hand, table.Table(comp_rows), table.Table(agg_rows)),
     )
 
 
@@ -215,6 +232,7 @@ def report(
     asmt: datetime.date,
     age: time.Delta,
     hand: Hand,
+    comp: table.Table[CompResultRow],
     agg: table.Table[AggResultRow],
 ) -> string.StrBuilder:
     if age.years < 7:
@@ -224,19 +242,15 @@ def report(
     else:
         group = "11-16"
 
-    def level_str(std: int) -> str:
-        lvl = level(std, True)
-        if lvl == 0:
-            return "unauffällig"
-        if lvl == 1:
-            return "unauffällig im untersten Normbereich"
-        if lvl == 2:
-            return "kritisch"
-        return "therapiebedürftig"
+    def comp_band(i: str) -> Band:
+        return band(comp.filter(id=i).item().standard)
+
+    def agg_band(i: str) -> Band:
+        return band(agg.filter(id=COMPS[i]).item().standard)
 
     def line(i: str) -> str:
         row = agg.filter(id=COMPS[i]).item()
-        return f"{COMPS[i]}: PR {row.percentile} - {level_str(row.standard)}"
+        return f"{COMPS[i]}: PR {row.percentile} - {agg_band(i)}"
 
     rep = string.StrBuilder()
 
@@ -250,9 +264,14 @@ def report(
     rep.add(line("bl"))
     rep.add_paragraph(line("gw"))
 
-    if all(level(r.standard, True) == 0 for r in agg.rows):
+    name = rep.placeholder()
+    if all(agg_band(i) is Band.NORMAL for i in COMPS):
         rep.add_paragraph(
-            f"{rep.placeholder()} erzielt in allen Bereichen unauffällige Resultate. Die motorischen Fähigkeiten entsprechen somit insgesamt den Altersnormen."
+            f"{name} erzielt in allen Bereichen unauffällige Resultate. Die motorischen Fähigkeiten entsprechen somit insgesamt den Altersnormen."
+        )
+    elif agg_band("hg") is not Band.NORMAL and comp_band("hg3") is not Band.NORMAL:
+        rep.add_paragraph(
+            f'{name} erzielt in allen Bereichen unauffällige, altersentsprechende Resultate. Die Handgeschicklichkeit liegt jedoch im untersten Normbereich. Beim Subtest "Spur-Nachzeichnen" liegt das Ergebnis im therapiebedürftigen Bereich. Dies deutet auf Schwierigkeiten in der Feinmotorik und Augen-Hand-Koordination hin.'
         )
 
     return rep
