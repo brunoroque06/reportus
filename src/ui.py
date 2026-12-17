@@ -119,7 +119,7 @@ def table(
 
 
 def text(txt: str):
-    st.code(txt, language=None, wrap_lines=True, width="content")
+    st.code(txt, language=None, wrap_lines=True, width=800)
 
 
 cache = st.cache_data
