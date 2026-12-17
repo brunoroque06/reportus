@@ -121,8 +121,7 @@ def report(
             f"{n}: PR {dtvp.to_pr(row.percentile)} - {dtvp.lvl_idx(row.index, True)[0]}"
         )
 
-    rep.add()
-    rep.add("Subtests:")
+    rep.add_paragraph("Subtests:")
 
     for n, i in [
         ("Abzeichnen", "co"),

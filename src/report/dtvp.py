@@ -282,8 +282,7 @@ def report(
         c = comp.rows[i]
         rep.add(f"{n}: PR {to_pr(c.percentile)} - {lvl_idx(c.index, True)[0]}")
 
-    rep.add()
-    rep.add("Subtests:")
+    rep.add_paragraph("Subtests:")
 
     for n, i in [
         ("Augen-Hand-Koordination", 0),

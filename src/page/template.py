@@ -27,8 +27,7 @@ def page[T](
             slot = st.empty()
             report = results(data)
             if n > 1:
-                report.add()
-                report.add(
+                report.add_paragraph(
                     f"Der Test wurde aus Motivationsgründen in {n} Sitzungen durchgeführt, was nicht der standardisierten Durchführung entspricht und auf einen erhöhten Zeitbedarf im Schulalltag hindeuten könnte."
                 )
             with slot:

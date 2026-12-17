@@ -170,8 +170,7 @@ def _report(
             )
         else:
             rep.add("Zusammenfassung der sensorischen Verarbeitung des Kindes:")
-            rep.add()
-            rep.add(
+            rep.add_paragraph(
                 f'{rep.placeholder()} sensorisches Profil liegt im Bereich "Moderate Difficulties" (Gesamttestwert). Es zeigen sich Auffälligkeiten in mehreren sensorischen Systemen, welche sich in folgenden beobachtbaren Verhaltensweisen widerspiegeln:',
             )
             rep.add()
@@ -191,10 +190,8 @@ def _report(
                 rep.add(f"{l}: {summary_score(k)}")
 
             if get_int("pln") != typical or get_int("soc") != typical:
-                rep.add()
-                rep.add("Auswirkungen auf den Alltag:")
-                rep.add()
-                rep.add("Planung und Ideenfindung: " + summary_score("pln"))
+                rep.add_paragraph("Auswirkungen auf den Alltag:")
+                rep.add_paragraph("Planung und Ideenfindung: " + summary_score("pln"))
                 rep.add("Soziale Teilhabe: " + summary_score("soc"))
 
     return rep

@@ -5,6 +5,10 @@ class StrBuilder:
     def add(self, s: str = "") -> None:
         self._lines.append(s)
 
+    def add_paragraph(self, s: str) -> None:
+        self.add()
+        self.add(s)
+
     @staticmethod
     def placeholder() -> str:
         return "<placeholder>"

@@ -244,17 +244,14 @@ def report(
         f"Movement Assessment Battery for Children 2nd Edition (M-ABC 2) - {time.format_date(asmt)}"
     )
     rep.add(f"Protokollbogen Altersgruppe: {group} Jahre")
-    rep.add()
-    rep.add(line("hg"))
+    rep.add_paragraph(line("hg"))
     rep.add(f"Händigkeit: {'Rechts' if hand == 'Right' else 'Links'}")
     rep.add(line("bf"))
     rep.add(line("bl"))
-    rep.add()
-    rep.add(line("gw"))
+    rep.add_paragraph(line("gw"))
 
     if all(level(r.standard, True) == 0 for r in agg.rows):
-        rep.add()
-        rep.add(
+        rep.add_paragraph(
             f"{rep.placeholder()} erzielt in allen Bereichen unauffällige Resultate. Die motorischen Fähigkeiten entsprechen somit insgesamt den Altersnormen."
         )
 
