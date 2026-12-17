@@ -186,5 +186,5 @@ def test_mabc_all_normal_but_hg3(date: tuple[datetime.date, str]):
     _, _, rep = mabc.process(Delta(years=9), raw, date[0])
 
     assert rep.build("Name").endswith(
-        "\n\nName erzielt in allen Bereichen unauffällige, altersentsprechende Resultate. Die Handgeschicklichkeit liegt jedoch im untersten Normbereich. Beim Subtest «Spur-Nachzeichnen» liegt das Ergebnis im therapiebedürftigen Bereich. Dies deutet auf Schwierigkeiten in der Feinmotorik und Augen-Hand-Koordination hin."
+        '\n\nName erzielt in allen Bereichen unauffällige, altersentsprechende Resultate. Die Handgeschicklichkeit liegt jedoch im untersten Normbereich. Beim Subtest "Spur-Nachzeichnen" liegt das Ergebnis im therapiebedürftigen Bereich. Dies deutet auf Schwierigkeiten in der Feinmotorik und Augen-Hand-Koordination hin.'
     )
