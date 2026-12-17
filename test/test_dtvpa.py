@@ -24,6 +24,6 @@ def test_dtvpa(date: tuple[datetime.date, str]):
     assert [r.percentile for r in comp.rows] == [7, 10, 8]
 
     assert (
-        rep
+        rep.build()
         == f"Developmental Test of Visual Perception - Adolescent and Adult (DTVP-A) - ({date[1]})\n\nVisuomotorische Integration: PR 8 - Weit unter der Norm\nMotorik-Reduzierte Wahrnehmung: PR 10 - Unter der Norm\nGlobale Visuelle Wahrnehmung: PR 7 - Weit unter der Norm\n\nSubtests:\nAbzeichnen: PR 25 - durchschnittlich\nFigur-Grund: PR 9 - unterdurchschnittlich\nVisuomotorisches Suchen: PR 9 - unterdurchschnittlich\nGesaltschliessen: PR 25 - durchschnittlich\nVisuomotorische Geschwindigkeit: PR 9 - unterdurchschnittlich\nFormkonstanz: PR 16 - unterdurchschnittlich"
     )

@@ -107,10 +107,9 @@ def _report(
     asmt: datetime.date,
     form: Form,
     filer: Filer,
-    name: str | None,
     ver: Version,
     res: table.Table[Result],
-) -> str:
+) -> string.StrBuilder:
     asmt_fmt = time.format_date(asmt, False)
     spm = f"SPM {ver}"
     rep = string.StrBuilder()
@@ -167,13 +166,13 @@ def _report(
         rep.add()
         if get_int("st") == typical:
             rep.add(
-                f'{name} sensorisches Profil liegt im Bereich "Typical" und ist somit unauffällig.'
+                f'{rep.placeholder()} sensorisches Profil liegt im Bereich "Typical" und ist somit unauffällig.'
             )
         else:
             rep.add("Zusammenfassung der sensorischen Verarbeitung des Kindes:")
             rep.add()
             rep.add(
-                f'{name} sensorisches Profil liegt im Bereich "Moderate Difficulties" (Gesamttestwert). Es zeigen sich Auffälligkeiten in mehreren sensorischen Systemen, welche sich in folgenden beobachtbaren Verhaltensweisen widerspiegeln:',
+                f'{rep.placeholder()} sensorisches Profil liegt im Bereich "Moderate Difficulties" (Gesamttestwert). Es zeigen sich Auffälligkeiten in mehreren sensorischen Systemen, welche sich in folgenden beobachtbaren Verhaltensweisen widerspiegeln:',
             )
             rep.add()
             scores = [
@@ -198,7 +197,7 @@ def _report(
                 rep.add("Planung und Ideenfindung: " + summary_score("pln"))
                 rep.add("Soziale Teilhabe: " + summary_score("soc"))
 
-    return rep.build()
+    return rep
 
 
 def process(
@@ -206,9 +205,8 @@ def process(
     form: Form,
     ver: Version,
     filer: Filer,
-    name: str | None,
     raw: dict[str, int],
-) -> tuple[table.Table[Result], str]:
+) -> tuple[table.Table[Result], string.StrBuilder]:
     data = _load()
 
     def ver1():
@@ -245,4 +243,4 @@ def process(
 
     res = table.from_list([form_row(i, r) for i, r in raw.items()])
 
-    return res, _report(asmt, form, filer, name, ver, res)
+    return res, _report(asmt, form, filer, ver, res)

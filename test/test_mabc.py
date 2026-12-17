@@ -145,4 +145,25 @@ def test_mabc(
     for k, v in agg_res.items():
         assert agg.filter(id=k).item().standard == v
 
-    assert rep == exp_rep.replace("DATE", date[1])
+    assert rep.build() == exp_rep.replace("DATE", date[1])
+
+
+def test_mabc_all_normal(date: tuple[datetime.date, str]):
+    raw: dict[str, int | None] = {
+        "hg11": 28,
+        "hg12": 25,
+        "hg2": 25,
+        "hg3": 1,
+        "bf1": 9,
+        "bf2": 7,
+        "bl11": 30,
+        "bl12": 9,
+        "bl2": 14,
+        "bl31": 5,
+        "bl32": 4,
+    }
+    _, _, rep = mabc.process(Delta(years=9), raw, date[0])
+
+    assert rep.build("Name").endswith(
+        "\n\nName erzielt in allen Bereichen unauffällige Resultate. Die motorischen Fähigkeiten entsprechen somit insgesamt den Altersnormen."
+    )

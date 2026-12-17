@@ -99,7 +99,9 @@ class Comp:
     level: int
 
 
-def report(asmt: datetime.date, sub: table.Table[Sub], comp: table.Table[Comp]) -> str:
+def report(
+    asmt: datetime.date, sub: table.Table[Sub], comp: table.Table[Comp]
+) -> string.StrBuilder:
     rep = string.StrBuilder()
     rep.add(
         f"Developmental Test of Visual Perception - Adolescent and Adult (DTVP-A) - ({time.format_date(asmt)})"
@@ -135,14 +137,14 @@ def report(asmt: datetime.date, sub: table.Table[Sub], comp: table.Table[Comp]) 
             f"{n}: PR {dtvp.to_pr(row.percentile)} - {dtvp.lvl_sca(row.standard, True)[0]}"
         )
 
-    return rep.build()
+    return rep
 
 
 def process(
     age: time.Delta,
     raw: dict[str, int],
     asmt: datetime.date,
-) -> tuple[table.Table[Sub], table.Table[Comp], str]:
+) -> tuple[table.Table[Sub], table.Table[Comp], string.StrBuilder]:
     std, sums = _load()
 
     tests = get_tests()

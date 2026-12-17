@@ -181,7 +181,7 @@ def process(
     raw: dict[str, int | None],
     asmt: datetime.date,
     hand: Hand = "Right",
-) -> tuple[table.Table[CompResultRow], table.Table[AggResultRow], str]:
+) -> tuple[table.Table[CompResultRow], table.Table[AggResultRow], string.StrBuilder]:
     map_i, map_t = _load()
 
     comp = _process_comp(map_i, age.years, raw)
@@ -212,8 +212,11 @@ def process(
 
 
 def report(
-    asmt: datetime.date, age: time.Delta, hand: Hand, agg: table.Table[AggResultRow]
-) -> str:
+    asmt: datetime.date,
+    age: time.Delta,
+    hand: Hand,
+    agg: table.Table[AggResultRow],
+) -> string.StrBuilder:
     if age.years < 7:
         group = "3-6"
     elif age.years < 11:
@@ -249,4 +252,10 @@ def report(
     rep.add()
     rep.add(line("gw"))
 
-    return rep.build()
+    if all(level(r.standard, True) == 0 for r in agg.rows):
+        rep.add()
+        rep.add(
+            f"{rep.placeholder()} erzielt in allen Bereichen unauffällige Resultate. Die motorischen Fähigkeiten entsprechen somit insgesamt den Altersnormen."
+        )
+
+    return rep

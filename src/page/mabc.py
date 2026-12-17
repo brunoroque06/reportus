@@ -5,6 +5,7 @@ from src import ui
 from src.page import template
 from src.report import mabc
 from src.report.mabc import Hand
+from src.string import StrBuilder
 from src.time import Delta
 
 
@@ -50,7 +51,7 @@ def inputs() -> Inputs:
     return asmt_date, age, hand, raw
 
 
-def results(data: Inputs) -> str:
+def results(data: Inputs) -> StrBuilder:
     asmt_date, age, hand, raw = data
     comp, agg, rep = mabc.process(age, raw, asmt=asmt_date, hand=hand)
 
@@ -66,4 +67,4 @@ def results(data: Inputs) -> str:
 
 
 def page():
-    template.page("MABC", "mabc", inputs, results)
+    template.page("MABC", "mabc", inputs, results, name=True)

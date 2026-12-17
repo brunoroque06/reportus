@@ -5,9 +5,10 @@ from src import ui
 from src.page import template
 from src.report import spm
 from src.report.spm import Filer, Form, Version
+from src.string import StrBuilder
 from src.time import today
 
-Inputs = tuple[datetime.date, Form, Version, Filer, str | None, dict[str, int]]
+Inputs = tuple[datetime.date, Form, Version, Filer, dict[str, int]]
 
 
 def inputs() -> Inputs:
@@ -46,18 +47,14 @@ def inputs() -> Inputs:
             for s in right_forms:
                 raw[s] = ui.number_input(scores[s], step=1)
 
-    name = None
-    if not ver1():
-        name = ui.text_input("Name")
-
-    return asmt, form, ver, filer, name, raw
+    return asmt, form, ver, filer, raw
 
 
-def results(data: Inputs) -> str:
+def results(data: Inputs) -> StrBuilder:
     res, rep = spm.process(*data)
     ui.table(res, level="none")
     return rep
 
 
 def page():
-    template.page("SPM", "spm", inputs, results, sessions=False)
+    template.page("SPM", "spm", inputs, results, sessions=False, name=True)

@@ -4,6 +4,7 @@ import typing
 from src import ui
 from src.page import template
 from src.report import dtvp, dtvpa
+from src.string import StrBuilder
 from src.time import Delta
 
 Inputs = tuple[datetime.date, Delta, dict[str, int]]
@@ -32,7 +33,7 @@ def page(rep: typing.Literal["dtvp3", "dtvpa"]) -> None:
 
         return asmt_date, age, raw
 
-    def results(data: Inputs) -> str:
+    def results(data: Inputs) -> StrBuilder:
         asmt_date, age, raw = data
         sub, comp, report = process(age, raw, asmt_date)
         lvl = "zero"

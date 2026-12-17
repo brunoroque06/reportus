@@ -188,7 +188,7 @@ def process(
     age: time.Delta,
     raw: dict[str, int],
     asmt: datetime.date,
-) -> tuple[table.Table[SubRow], table.Table[CompRow], str]:
+) -> tuple[table.Table[SubRow], table.Table[CompRow], string.StrBuilder]:
     ra, rs, sp = _load()
 
     tests = get_tests()
@@ -266,7 +266,7 @@ def process(
 
 def report(
     asmt: datetime.date, sub: table.Table[SubRow], comp: table.Table[CompRow]
-) -> str:
+) -> string.StrBuilder:
     rep = string.StrBuilder()
 
     rep.add(
@@ -295,4 +295,4 @@ def report(
         s = sub.rows[i]
         rep.add(f"{n}: {to_age(s.age_eq)} J ({lvl_sca(s.scaled, True)[0]})")
 
-    return rep.build()
+    return rep

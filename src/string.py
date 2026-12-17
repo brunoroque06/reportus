@@ -5,5 +5,9 @@ class StrBuilder:
     def add(self, s: str = "") -> None:
         self._lines.append(s)
 
-    def build(self, sep: str = "\n") -> str:
-        return sep.join(self._lines)
+    @staticmethod
+    def placeholder() -> str:
+        return "<placeholder>"
+
+    def build(self, placeholder: str = "<placeholder>", sep: str = "\n") -> str:
+        return sep.join(self._lines).replace(self.placeholder(), placeholder)

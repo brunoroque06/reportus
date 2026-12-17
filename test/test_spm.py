@@ -99,9 +99,9 @@ def test_spm(
 ):
     today = datetime.date(2026, 3, 1)
 
-    res, rep = spm.process(today, form, ver, spm.Filer(None, "ignore"), "", raw)
+    res, rep = spm.process(today, form, ver, spm.Filer(None, "ignore"), raw)
 
     for i, t in ts.items():
         assert res.filter(id=i).item().t == t
 
-    assert rep == exp_rep
+    assert rep.build("") == exp_rep
